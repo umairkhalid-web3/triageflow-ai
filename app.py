@@ -6,6 +6,13 @@ st.set_page_config(page_title="TriageFlow AI — Autonomous DevOps Agents", page
 st.title("🤖 TriageFlow AI")
 st.caption("Autonomous Multi-Agent SaaS Bug Triage, Root-Cause Diagnosis & Self-Verifying Patch Pipeline")
 
+if "ticket_val" not in st.session_state:
+    st.session_state.ticket_val = ""
+if "log_val" not in st.session_state:
+    st.session_state.log_val = ""
+if "code_val" not in st.session_state:
+    st.session_state.code_val = ""
+
 api_key = st.secrets.get("GEMINI_API_KEY", "")
 if not api_key:
     api_key = st.sidebar.text_input("Enter Gemini API Key", type="password")
@@ -17,23 +24,22 @@ with st.sidebar:
     - **Agent 2 (Diagnostics):** Stack trace & code root-cause reasoning
     - **Agent 3 (Resolution):** Patch generation + `validate_python_syntax` tool
     """)
-    load_sample = st.button("Load Sample Production Bug")
-
-default_ticket = "Checkout API throws 500 error whenever a user applies a 100% discount coupon." if load_sample else ""
-default_logs = """Traceback (most recent call last):
+    if st.button("Load Sample Production Bug"):
+        st.session_state.ticket_val = "Checkout API throws 500 error whenever a user applies a 100% discount coupon."
+        st.session_state.log_val = """Traceback (most recent call last):
   File "billing/checkout.py", line 42, in calculate_total
     discount_ratio = total_amount / discount_value
-ZeroDivisionError: division by zero""" if load_sample else ""
-default_code = """def calculate_total(total_amount, discount_value):
+ZeroDivisionError: division by zero"""
+        st.session_state.code_val = """def calculate_total(total_amount, discount_value):
     discount_ratio = total_amount / discount_value
-    return max(0, total_amount - discount_value)""" if load_sample else ""
+    return max(0, total_amount - discount_value)"""
 
 col1, col2 = st.columns(2)
 with col1:
-    ticket_input = st.text_area("1. Customer Ticket / Bug Description", value=default_ticket, height=120)
-    log_input = st.text_area("2. Error Logs / Stack Trace", value=default_logs, height=140)
+    ticket_input = st.text_area("1. Customer Ticket / Bug Description", key="ticket_val", height=120)
+    log_input = st.text_area("2. Error Logs / Stack Trace", key="log_val", height=140)
 with col2:
-    code_input = st.text_area("3. Relevant Source Code (Optional)", value=default_code, height=285)
+    code_input = st.text_area("3. Relevant Source Code (Optional)", key="code_val", height=285)
 
 if st.button("🚀 Run Autonomous Agent Pipeline", type="primary"):
     if not api_key:
