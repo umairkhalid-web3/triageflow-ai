@@ -6,8 +6,8 @@ from tools import inspect_error_logs, validate_python_syntax
 MODEL_ID = "gemini-2.5-flash"
 
 def get_client(api_key: str):
-    return genai.Client(vertexai=True, api_key=api_key)
-
+    return genai.Client(api_key=api_key)    
+    
 def run_intake_agent(client, ticket_text: str, log_text: str) -> dict:
     """Agent 1: Classifies ticket and runs log inspection tool."""
     tool_findings = inspect_error_logs(log_text) if log_text.strip() else {"detected_errors": [], "file_locations": []}
