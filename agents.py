@@ -9,11 +9,12 @@ from tools import inspect_error_logs, validate_python_syntax
 MODEL_ID = "gemini-3.5-flash-lite"
 
 
-def get_client():
-    api_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
+def get_client(api_key: str = None):
+    api_key = api_key or st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise ValueError("GEMINI_API_KEY not found in Streamlit secrets or environment.")
     return genai.Client(api_key=api_key)
+
 
 
 def generate_with_retry(client, prompt: str, retries: int = 3):
