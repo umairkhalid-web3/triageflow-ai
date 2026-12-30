@@ -103,6 +103,5 @@ Return a JSON object with exact keys:
     response = generate_with_retry(client, prompt)
     result = json.loads(response.text)
     validation = validate_python_syntax(result.get("patched_code", ""))
-        result["syntax_check"] = validation
-
+    result["syntax_check"] = validation
     return result
