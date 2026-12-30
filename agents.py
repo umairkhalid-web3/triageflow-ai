@@ -3,7 +3,8 @@ from google import genai
 from google.genai import types
 from tools import inspect_error_logs, validate_python_syntax
 
-MODEL_ID = "gemini-2.5-flash"
+MODEL_ID = "gemini-3.5-flash"
+
 
 def get_client(api_key: str):
     return genai.Client(api_key=api_key)    
